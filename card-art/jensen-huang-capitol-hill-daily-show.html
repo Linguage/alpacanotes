@@ -1,0 +1,764 @@
+<!doctype html>
+<html data-html-cards-theme="light" data-appearance="song" lang="zh-CN"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="reader-base.css">
+
+<title>黄仁勋参议院听证会与《每日秀》节目纪要</title><style>@media screen { html { scrollbar-width: auto; } }</style></head><body>
+
+
+
+
+
+
+<style>
+  :root {
+    --bg-canvas: #f4f3ef;
+    --bg-paper: #fcfbf9;
+    --ink-primary: #141413;
+    --ink-secondary: #5a5955;
+    --accent: #c83e2b;
+    --border-light: #e2e0d8;
+    --border-dark: #141413;
+    --font-serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+    --font-sans: "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: ui-monospace, Menlo, Consolas, "SFMono-Regular", monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    padding: 32px 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .spread {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .page {
+    background-color: var(--bg-paper);
+    border: 1px solid var(--border-light);
+    padding: 40px 44px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 12px 32px rgba(20, 20, 19, 0.05);
+  }
+
+  /* Masthead */
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--border-dark);
+    padding-bottom: 12px;
+    margin-bottom: 28px;
+    gap: 12px;
+  }
+
+  .masthead-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .slug {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
+  .video-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-dark);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    cursor: pointer;
+  }
+
+  .video-btn svg {
+    width: 10px;
+    height: 10px;
+    fill: currentColor;
+    display: block;
+  }
+
+  .video-btn:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg-paper);
+  }
+
+  .score-badge {
+    background-color: var(--ink-primary);
+    color: var(--bg-paper);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .score-badge span {
+    color: var(--accent);
+    margin-left: 4px;
+  }
+
+  /* Title Block */
+  .title-block {
+    margin-bottom: 26px;
+  }
+
+  h1.title {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+    color: var(--ink-primary);
+  }
+
+  .description {
+    border-left: 3px solid var(--accent);
+    padding-left: 14px;
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+    margin-bottom: 18px;
+    line-height: 1.55;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .meta-cell {
+    padding: 9px 12px 9px 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .meta-cell:nth-child(even) {
+    padding-left: 14px;
+    border-left: 1px solid var(--border-light);
+  }
+
+  .meta-cell:nth-last-child(1),
+  .meta-cell:nth-last-child(2) {
+    border-bottom: none;
+  }
+
+  .meta-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-secondary);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .meta-value {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  /* Section Headings */
+  .section-head {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+    border-bottom: 1px solid var(--border-dark);
+    padding-bottom: 6px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .section-head .num {
+    color: var(--accent);
+  }
+
+  /* Overview */
+  .overview {
+    margin-bottom: 26px;
+  }
+
+  .overview p {
+    font-size: 13.5px;
+    text-align: justify;
+    color: var(--ink-primary);
+    line-height: 1.75;
+  }
+
+  /* Timeline */
+  .timeline-section {
+    margin-bottom: 26px;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 20px;
+    border-left: 1px solid var(--border-light);
+    margin-left: 6px;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 13px;
+  }
+
+  .timeline-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -24.5px;
+    top: 5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    border: 2px solid var(--bg-paper);
+  }
+
+  .timeline-header {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 3px;
+    flex-wrap: wrap;
+  }
+
+  .timeline-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  /* Clickable Timestamp Deep Link */
+  .ts {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    background-color: var(--bg-canvas);
+    color: var(--ink-secondary);
+    padding: 1px 6px;
+    border: 1px solid var(--border-light);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    display: inline-block;
+  }
+
+  .ts:hover {
+    background-color: #e4e1d7;
+    color: var(--ink-primary);
+    border-color: #c8c4b8;
+  }
+
+  .timeline-desc {
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+  }
+
+  /* Hero Pull Quote */
+  .hero-quote {
+    background-color: var(--ink-primary);
+    color: var(--bg-paper);
+    padding: 20px 24px;
+    margin-top: auto;
+    margin-bottom: 24px;
+  }
+
+  .hero-quote blockquote {
+    font-family: var(--font-serif);
+    font-size: 17.5px;
+    line-height: 1.48;
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+
+  .hero-quote .quote-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #b8b5ad;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hero-quote .ts-dark {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--bg-paper);
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 1px 6px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .hero-quote .ts-dark:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* Page 2: Arguments Grid */
+  .arguments {
+    margin-bottom: 26px;
+  }
+
+  .arg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .arg-card {
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-light);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .arg-card.featured {
+    grid-column: 1 / -1;
+    border-left: 3px solid var(--accent);
+    background-color: var(--bg-paper);
+  }
+
+  .arg-num {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .arg-title {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin-bottom: 8px;
+    line-height: 1.35;
+  }
+
+  .arg-thesis {
+    font-size: 12.5px;
+    color: var(--ink-primary);
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+
+  .arg-case {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed #ccc9be;
+    font-size: 12px;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+  }
+
+  .arg-case strong {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-primary);
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+
+  /* Secondary Quotes */
+  .quotes-section {
+    margin-bottom: 26px;
+  }
+
+  .quote-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .quote-item {
+    border-left: 2px solid var(--ink-primary);
+    padding-left: 14px;
+  }
+
+  .quote-text {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    color: var(--ink-primary);
+    line-height: 1.5;
+    margin-bottom: 4px;
+  }
+
+  .quote-sub {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Artifacts */
+  .artifacts {
+    margin-bottom: 24px;
+  }
+
+  .artifacts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .artifact-col h4 {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 4px;
+  }
+
+  .artifact-list {
+    list-style: none;
+  }
+
+  .artifact-list li {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    margin-bottom: 8px;
+    line-height: 1.45;
+  }
+
+  .artifact-list li strong {
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+
+  /* Footer */
+  .page-footer {
+    border-top: 1px solid var(--border-light);
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-secondary);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 960px) {
+    .spread {
+      grid-template-columns: 1fr;
+    }
+    .page {
+      padding: 28px 24px;
+    }
+    .arg-grid,
+    .artifacts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    body {
+      background-color: #ffffff;
+      padding: 0;
+    }
+    .spread {
+      display: block;
+      max-width: none;
+    }
+    .page {
+      box-shadow: none;
+      border: none;
+      page-break-after: always;
+      padding: 24px 28px;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+    .video-btn {
+      display: none !important;
+    }
+  }
+
+  @media screen and (max-width: 440px) {
+    .spread { grid-template-columns: minmax(0, 1fr); }
+    .page { min-width: 0; padding-inline: 16px; overflow-wrap: anywhere; }
+    .masthead { flex-wrap: wrap; gap: 8px 12px; }
+    .masthead .slug { white-space: normal; }
+    .masthead-right { flex-wrap: wrap; }
+  }
+
+</style>
+
+
+
+<div class="spread">
+  <!-- PAGE 1 -->
+  <article class="page">
+    <div>
+      <header class="masthead">
+        <div class="slug">jensen-huang-capitol-hill-daily-show</div>
+        <div class="masthead-right">
+          <a class="video-btn" rel="noopener noreferrer">
+            <svg viewBox="0 0 10 10" aria-hidden="true"><polygon points="2,1 9,5 2,9"></polygon></svg>
+            SOURCE
+          </a>
+          <div class="score-badge">SCORE <span>58</span>/100</div>
+        </div>
+      </header>
+
+      <section class="title-block">
+        <h1 class="title">英伟达 CEO 黄仁勋国会参议院听证会及《The Daily Show》节目纪要</h1>
+        <div class="description">梳理黄仁勋在参议院宣誓作证的回应内容，以及主持人钱信伊对听证会与企业合规议题的评论。</div>
+        <div class="meta-grid">
+          <div class="meta-cell">
+            <span class="meta-label">HOST / SUBJECT</span>
+            <span class="meta-value">Ronny Chieng / Jensen Huang</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">SOURCE</span>
+            <span class="meta-value">The Daily Show (YouTube)</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">DATE / DURATION</span>
+            <span class="meta-value">2026-12-04 · 12:09</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">TAGS</span>
+            <span class="meta-value">国会听证 · 出口合规 · 企业治理</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="overview">
+        <div class="section-head">
+          <span><span class="num">01</span> / OVERVIEW</span>
+          <span>SUMMARY</span>
+        </div>
+        <p>本期《The Daily Show》由钱信伊（Ronny Chieng）主持，围绕英伟达 CEO 黄仁勋在国会山参议院听证会上的宣誓作证片段展开评论。听证会主要涉及英伟达芯片涉嫌经由 Megaspeed 流向中国的出口合规问题、黄仁勋与女商人 Alice Wong 的私人关系，以及其与公司内部一名女性高管的婚外情。节目剪辑了多位两党参议员的质询与黄仁勋的当场回应，重点讨论了黄仁勋在作证过程中频繁使用“我不相信”“我不记得”等表述的方式、对既往公开言论的语义回应，以及参议员 John Kennedy 就涉事女高管离职一事提出的公平性质疑。节目结尾播放了一段虚构的英伟达人力资源部门培训短片。</p>
+      </section>
+
+      <section class="timeline-section">
+        <div class="section-head">
+          <span><span class="num">02</span> / TIMELINE</span>
+          <span>KEY FACTS</span>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-title">两党参议员质询</span>
+              <a class="ts" rel="noopener noreferrer">[00:01:09]</a>
+            </div>
+            <div class="timeline-desc">听证会持续约 3 小时，多位两党参议员就芯片流向问题提出批评，部分议员认为其缺乏可信度并建议其辞职。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-title">芯片转运与情报人员质询</span>
+              <a class="ts" rel="noopener noreferrer">[00:02:44]</a>
+            </div>
+            <div class="timeline-desc">黄仁勋作证称，在与 Alice Wong 接触期间并不相信其为中国情报人员，也不相信 Megaspeed 将芯片转运至中国，随后多次以“不记得”“不知情”回应细节提问。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-title">既往公开言论核查</span>
+              <a class="ts" rel="noopener noreferrer">[00:04:22]</a>
+            </div>
+            <div class="timeline-desc">议员引用黄仁勋此前“清点过每一颗芯片并知晓去向”的公开言论并要求确认真伪，黄仁勋回应称自己“发表了真实的陈述”。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-title">回应与 Alice Wong 的关系</span>
+              <a class="ts" rel="noopener noreferrer">[00:05:26]</a>
+            </div>
+            <div class="timeline-desc">议员假设黄仁勋与 Alice Wong 处于恋爱关系，黄仁勋当场打断并表示“我们并不相爱”。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-title">承认公司内部婚外情</span>
+              <a class="ts" rel="noopener noreferrer">[00:08:35]</a>
+            </div>
+            <div class="timeline-desc">参议员 John Kennedy 询问其是否与公司内部一名高级员工存在婚外情，黄仁勋予以承认；Kennedy 随后指出该女高管已离开公司，并表示这并不公平。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-title">合规认知表态</span>
+              <a class="ts" rel="noopener noreferrer">[00:09:40]</a>
+            </div>
+            <div class="timeline-desc">黄仁勋在听证会上表示，自己花了好几年时间才意识到芯片公司的最终目标是完全遵守法律。</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div>
+      <section class="hero-quote">
+        <blockquote>“It took me a couple of years to realize that ultimately, the goals of a chip company is to fully comply with laws.”</blockquote>
+        <div class="quote-meta">
+          <span>JENSEN HUANG · SENATE HEARING</span>
+          <a class="ts-dark" rel="noopener noreferrer">[00:09:40]</a>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>PODCAST EDITORIAL CARD</span>
+        <span>PAGE 01 / 02</span>
+      </footer>
+    </div>
+  </article>
+
+  <!-- PAGE 2 -->
+  <article class="page">
+    <div>
+      <header class="masthead">
+        <div class="slug">ARGUMENTS &amp; ARTIFACTS / SWISS EDITORIAL CARD</div>
+        <div class="slug">VOL. 2026</div>
+      </header>
+
+      <section class="arguments">
+        <div class="section-head">
+          <span><span class="num">03</span> / ARGUMENTS</span>
+          <span>CORE PERSPECTIVES</span>
+        </div>
+        <div class="arg-grid">
+          <div class="arg-card featured">
+            <div class="arg-num">01 / TESTIMONY RHETORIC</div>
+            <h3 class="arg-title">“我不相信”表述的不可证伪性</h3>
+            <p class="arg-thesis">主持人钱信伊认为，证人在宣誓作证时频繁以“我不相信（I don't believe）”开头，是因为外界无法从法律上证明一个人内心是否真正相信某件事，从而降低直接陈述事实的风险。</p>
+            <div class="arg-case">
+              <strong>CASE:</strong> 黄仁勋在回应 Alice Wong 身份与 Megaspeed 芯片转运问题时多次使用该句式 <a class="ts" rel="noopener noreferrer">[00:02:44]</a>；钱信伊以 R. Kelly 声称“相信自己能飞”为例说明主观信念无法作为入罪依据 <a class="ts" rel="noopener noreferrer">[00:03:42]</a>。
+            </div>
+          </div>
+
+          <div class="arg-card">
+            <div class="arg-num">02 / QUESTION EVASION</div>
+            <h3 class="arg-title">二元提问中的语义转换</h3>
+            <p class="arg-thesis">节目指出，在面对要求明确回答“是”或“否”的核查问题时，黄仁勋通过调整句式给出笼统回应，既未直接承认也未直接否认具体指控。</p>
+            <div class="arg-case">
+              <strong>CASE:</strong> 面对“清点过每颗芯片”是否属实的追问，黄仁勋回答“我发表了真实的陈述” <a class="ts" rel="noopener noreferrer">[00:04:45]</a>。
+            </div>
+          </div>
+
+          <div class="arg-card">
+            <div class="arg-num">03 / WORKPLACE EQUITY</div>
+            <h3 class="arg-title">高管绯闻后的问责差异</h3>
+            <p class="arg-thesis">参议员 John Kennedy 与钱信伊均指出，在涉及 CEO 与公司高级员工的婚外情事件中，涉事女高管最终离开公司而 CEO 仍留在原位，这一结果对女方并不公平。</p>
+            <div class="arg-case">
+              <strong>CASE:</strong> Kennedy 指出涉事女高管已不在公司并表示“这不公平” <a class="ts" rel="noopener noreferrer">[00:09:01]</a>；虚构 HR 短片中提及“受处分的只有你，黄仁勋会没事” <a class="ts" rel="noopener noreferrer">[00:11:03]</a>。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="quotes-section">
+        <div class="section-head">
+          <span><span class="num">04</span> / QUOTES</span>
+          <span>VERBATIM EXCERPTS</span>
+        </div>
+        <div class="quote-list">
+          <div class="quote-item">
+            <div class="quote-text">“I made statements that were truthful.”</div>
+            <div class="quote-sub">
+              <span>Jensen Huang 回应既往公开言论真伪</span>
+              <a class="ts" rel="noopener noreferrer">[00:04:45]</a>
+            </div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-text">“We were not in love.”</div>
+            <div class="quote-sub">
+              <span>Jensen Huang 回应议员关于其与 Alice Wong 关系的假设</span>
+              <a class="ts" rel="noopener noreferrer">[00:05:26]</a>
+            </div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-text">“You and I both know that she's no longer with the company, and I'm just suggesting to you that that's not fair.”</div>
+            <div class="quote-sub">
+              <span>Sen. John Kennedy 提及涉事女高管离职情况</span>
+              <a class="ts" rel="noopener noreferrer">[00:09:01]</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="artifacts">
+        <div class="section-head">
+          <span><span class="num">05</span> / ARTIFACTS</span>
+          <span>MENTIONED ENTITIES</span>
+        </div>
+        <div class="artifacts-grid">
+          <div class="artifact-col">
+            <h4>PEOPLE</h4>
+            <ul class="artifact-list">
+              <li><strong>Jensen Huang：</strong>英伟达 CEO，在参议院听证会上接受宣誓质询。</li>
+              <li><strong>Ronny Chieng：</strong>《The Daily Show》本期主持人，负责听证会片段的串联与评论。</li>
+              <li><strong>Sen. John Kennedy：</strong>参与听证会质询的参议员，就芯片合规与公司内部婚外情提问。</li>
+              <li><strong>Alice Wong：</strong>听证会中提及的女商人，涉及芯片采购及情报人员身份质疑。</li>
+              <li><strong>Elizabeth Warren：</strong>视频简介中提及的参与听证会互动的参议员。</li>
+            </ul>
+          </div>
+          <div class="artifact-col">
+            <h4>PROJECTS &amp; TOOLS</h4>
+            <ul class="artifact-list">
+              <li><strong>Megaspeed：</strong>听证会上被问及是否将英伟达芯片转运至中国的涉事企业。</li>
+              <li><strong>ChatGPT：</strong>钱信伊在评论中提及的 AI 工具，用于对比黄仁勋在听证会上的回避式回答。</li>
+              <li><strong>Nvidia 虚构 HR 培训短片：</strong>节目组制作的喜剧片段，设定为新成立的 HR 部门向员工宣讲职场守则。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="page-footer">
+      <span>THE DAILY SHOW · 2026-12-04</span>
+      <span>PAGE 02 / 02</span>
+    </footer>
+  </article>
+</div>
+
+
+
+
+</body></html>

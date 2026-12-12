@@ -1,0 +1,568 @@
+<!doctype html>
+<html data-html-cards-theme="light" data-appearance="song" lang="zh-CN"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="reader-base.css">
+
+<title>Dan Koe：每日一小时深度工作与人生事业构建</title><style>@media screen { html { scrollbar-width: auto; } }</style></head><body>
+
+
+
+
+
+
+<style>
+  :root {
+    --paper: #fcfbf9;
+    --bg: #f4f3ef;
+    --ink: #141413;
+    --muted: #5a5955;
+    --accent: #c83e2b;
+    --rule: #d8d5ce;
+    --serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, "Times New Roman", serif;
+    --sans: "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 32px 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .spread {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .page {
+    background-color: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 36px 40px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(20, 20, 19, 0.04);
+  }
+
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 24px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .slug {
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .masthead-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .video-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background-color: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .video-btn:hover {
+    background-color: var(--accent);
+    color: var(--paper);
+    border-color: var(--accent);
+  }
+
+  .video-btn svg {
+    fill: currentColor;
+  }
+
+  .score-badge {
+    background-color: var(--ink);
+    color: var(--paper);
+    padding: 3px 8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .score-badge span {
+    color: var(--accent);
+  }
+
+  h1.title {
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1.28;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+
+  .description {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-bottom: 22px;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    margin-bottom: 26px;
+  }
+
+  .meta-cell {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .meta-cell:nth-child(odd) {
+    border-right: 1px solid var(--rule);
+    padding-left: 0;
+  }
+
+  .meta-cell:nth-child(even) {
+    padding-right: 0;
+  }
+
+  .meta-cell:nth-child(3),
+  .meta-cell:nth-child(4) {
+    border-bottom: none;
+  }
+
+  .meta-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .meta-value {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .section-head {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+  }
+
+  .overview-text {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--ink);
+    margin-bottom: 26px;
+    text-align: justify;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    gap: 12px;
+    align-items: baseline;
+  }
+
+  .ts {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+    background-color: var(--bg);
+    border: 1px solid var(--rule);
+    padding: 2px 6px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .tl-content {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .tl-content strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .hero-quote {
+    background-color: var(--ink);
+    color: var(--paper);
+    padding: 20px 24px;
+    margin-top: auto;
+  }
+
+  .hero-quote blockquote {
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.55;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .hero-quote-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: #b5b2aa;
+    letter-spacing: 0.05em;
+  }
+
+  .arguments-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+
+  .arg-card {
+    border-top: 2px solid var(--ink);
+    padding-top: 10px;
+  }
+
+  .arg-card.span-2 {
+    grid-column: span 2;
+    background-color: var(--bg);
+    padding: 14px 16px;
+    border-top: 2px solid var(--accent);
+  }
+
+  .arg-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+
+  .arg-body {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .arg-evidence {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .quotes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+
+  .quote-item {
+    border-left: 2px solid var(--accent);
+    padding-left: 14px;
+  }
+
+  .quote-item p {
+    font-family: var(--serif);
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .quote-item .q-ts {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+
+  .artifacts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+    margin-bottom: 24px;
+  }
+
+  .artifact-item {
+    font-size: 12px;
+    line-height: 1.48;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+  }
+
+  .artifact-name {
+    font-weight: 700;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .artifact-desc {
+    color: var(--muted);
+  }
+
+  .page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: auto;
+  }
+
+  @media (max-width: 960px) {
+    .spread {
+      grid-template-columns: 1fr;
+    }
+    .page {
+      padding: 28px 24px;
+    }
+  }
+
+  @media print {
+    body {
+      background-color: var(--paper);
+      padding: 0;
+    }
+    .spread {
+      display: block;
+      max-width: 100%;
+    }
+    .page {
+      border: none;
+      box-shadow: none;
+      page-break-after: always;
+      padding: 15mm 12mm;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+    .video-btn {
+      display: none;
+    }
+  }
+</style>
+
+
+
+<div class="spread">
+  <!-- PAGE 1 -->
+  <section class="page">
+    <div>
+      <header class="masthead">
+        <span class="slug">dan-koe-one-hour-life-work</span>
+        <div class="masthead-right">
+          <a class="video-btn" rel="noopener noreferrer">
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><polygon points="2,1 9,5 2,9"></polygon></svg>
+            SOURCE
+          </a>
+          <span class="score-badge">SCORE <span>78</span>/100</span>
+        </div>
+      </header>
+
+      <h1 class="title">Dan Koe 谈日常一小时深度工作与“人生事业”构建</h1>
+      <p class="description">创作者 Dan Koe 阐述如何以每日一小时深度工作配合互联网与 AI 杠杆，从雇员模式转向个人事业。</p>
+
+      <div class="meta-grid">
+        <div class="meta-cell">
+          <div class="meta-label">SPEAKER / AUTHOR</div>
+          <div class="meta-value">Dan Koe（创作者、作家）</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-label">SOURCE / FORMAT</div>
+          <div class="meta-value">future/proof · Substack 专栏</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-label">DATE / SCOPE</div>
+          <div class="meta-value">2026-11-25 · 4 个核心章节</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-label">TOPICS</div>
+          <div class="meta-value">深度工作 · 个人杠杆 · 产消者</div>
+        </div>
+      </div>
+
+      <div class="section-head">01 / OVERVIEW</div>
+      <p class="overview-text">
+        本文由个人品牌创作者 Dan Koe 于 2026 年 11 月 25 日发表于 Substack 专栏 future/proof，围绕现代工作模式与个人时间分配展开讨论。作者以自身经历为起点，指出其通过每天清晨投入 1 至 2 小时（后期增至 2 至 4 小时），在数年中积累了近 500 万跨平台粉丝、实现约 1000 万美元营收并出版多部书籍。文章从历史与社会学视角切入，对比了前工业时代与现代社会对“忙碌”和“闲暇”的认知差异，认为朝九晚五的雇员制仅是工业化时期的阶段性产物，而互联网与 AI 正在推动社会回归“工匠时代”与“产消者”模式。在方法论层面，作者主张普通人应通过每日清晨一小时的高杠杆任务，逐步构建属于自己的产品与内容分发体系，以此替代单纯出卖时间的线性工作模式。
+      </p>
+
+      <div class="section-head">02 / TIMELINE</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <span class="ts">PART 00</span>
+          <div class="tl-content"><strong>个人实践起点：</strong>作者在拥有全职工作期间，每天仅利用清晨 1–2 小时及周末推进个人项目，累计一年即达 365 小时，最终实现跨平台近 500 万粉丝与约 1000 万美元创收。</div>
+        </div>
+        <div class="tl-item">
+          <span class="ts">PART 01</span>
+          <div class="tl-content"><strong>忙碌与地位的历史演变：</strong>引用亚里士多德与塞涅卡观点，指出古代“闲暇”代表高地位而“忙碌”属于劳工；工业化后“忙碌”被视为荣誉，但作者预测 AI 时代拥有思考与战略时间将重新成为高地位标志。</div>
+        </div>
+        <div class="tl-item">
+          <span class="ts">PART 02</span>
+          <div class="tl-content"><strong>雇员制的出现与回归：</strong>指出现代“Job”概念仅有一两百年历史，学校与工厂通过按龄分班、作息铃声驯化服从；当前笔记本电脑与 AI 降低了生产工具门槛，工作正回归家庭与“电子小屋”。</div>
+        </div>
+        <div class="tl-item">
+          <span class="ts">PART 03</span>
+          <div class="tl-content"><strong>AI 时代的工匠定位：</strong>反驳“人人自研软件导致信息与软件已死”的论调，类比人们仍愿意支付高价点外卖而非自己做饭，说明用户仍愿为专注细节的创作者付费。</div>
+        </div>
+        <div class="tl-item">
+          <span class="ts">PART 04</span>
+          <div class="tl-content"><strong>每日一小时实操闭环：</strong>提出“锁定清晨 1 小时 + 聚焦高杠杆任务 + 先做产品后做自然流量内容”的推进路径，并附带其开发的 Eden 与 Life’s Work Finder AI 工具。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-quote">
+      <blockquote>“只要每天清晨头脑最清醒时投入 1 小时，坚持一年就是 365 小时，足以彻底改变人生轨迹。”</blockquote>
+      <div class="hero-quote-meta">
+        <span>DAN KOE · OPENING PREMISE</span>
+        <span>[PART 00]</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page">
+    <div>
+      <header class="masthead">
+        <span class="slug">dan-koe-one-hour-life-work</span>
+        <div class="masthead-right">
+          <span class="score-badge">PAGE <span>02</span>/02</span>
+        </div>
+      </header>
+
+      <div class="section-head">03 / ARGUMENTS</div>
+      <div class="arguments-grid">
+        <div class="arg-card span-2">
+          <div class="arg-title">1. 代码与媒体是无需许可的个人杠杆（Core）</div>
+          <div class="arg-body">作者引用 Naval Ravikant 的观点指出，普通人受限于“雇员思维”，习惯被分配任务且无法将时间与收入脱钩；而代码与媒体能在创作者停止工作后持续产生回报。</div>
+          <div class="arg-evidence">支撑逻辑：对于缺乏启动资金的新手，商业闭环只需聚焦两件事——打磨产品/服务，以及通过社交媒体发布自然流量内容获取注意力。</div>
+        </div>
+        <div class="arg-card">
+          <div class="arg-title">2. 思考与创造力是新型工作形态</div>
+          <div class="arg-body">作者认为，创作者的收入源于思维创造力而非单纯的体力或时长投入，散步、阅读、思考与睡眠均在为写作蓄力。</div>
+          <div class="arg-evidence">支撑逻辑：对比整天被困在电脑前与 Claude 来回发消息的劳作状态，拥有时间制定战略与思考更具长期价值。</div>
+        </div>
+        <div class="arg-card">
+          <div class="arg-title">3. “产消者”与细分领域互助</div>
+          <div class="arg-body">作者主张，未来并非“每个人做所有事”，而是“每个人做好自己的那一件事并互相交易”，即在各自擅长的细分领域（Niche）创作。</div>
+          <div class="arg-evidence">支撑逻辑：结合阿尔文·托夫勒《第三次浪潮》“电子小屋”与麦克卢汉“地球村”概念，说明生产工具廉价化使家庭重新成为工作中心。</div>
+        </div>
+        <div class="arg-card span-2">
+          <div class="arg-title">4. 突破传统职位的技能上限</div>
+          <div class="arg-body">作者指出，传统岗位往往存在较低的技能上限，从业者在熟练之后容易陷入重复；而“人生事业”没有固定头衔，要求个体以创业者心态持续学习与输出。</div>
+          <div class="arg-evidence">支撑逻辑：将“任何人都能做任何事”视为时代干扰，强调聚焦单一高杠杆项目并坚持一年（365 小时）而非两周放弃。</div>
+        </div>
+      </div>
+
+      <div class="section-head">04 / QUOTES</div>
+      <div class="quotes-list">
+        <div class="quote-item">
+          <p>“未来，整天被困在电脑前、与 Claude 来回发消息将被视为低地位的表现；而拥有时间去思考、制定战略和发挥创造力，才是高地位的标志。”</p>
+          <span class="q-ts">[PART 01 · 地位反转]</span>
+        </div>
+        <div class="quote-item">
+          <p>“如果今天只做一件事，做什么能让我离目标最远？”</p>
+          <span class="q-ts">[PART 04 · 每日自问]</span>
+        </div>
+        <div class="quote-item">
+          <p>“未来不是‘每个人做所有事’，而是‘每个人做好自己的那一件事并互相交易’。”</p>
+          <span class="q-ts">[PART 03 · 聚焦定位]</span>
+        </div>
+      </div>
+
+      <div class="section-head">05 / ARTIFACTS</div>
+      <div class="artifacts-grid">
+        <div class="artifact-item">
+          <span class="artifact-name">亚里士多德 &amp; 塞涅卡</span>
+          <span class="artifact-desc">用于佐证历史上“闲暇”代表高地位、“忙碌”属于劳工阶层的传统观念。</span>
+        </div>
+        <div class="artifact-item">
+          <span class="artifact-name">Buckminster Fuller</span>
+          <span class="artifact-desc">在第二部分开篇被引用，用以说明“专业化分工本质上是一种变相奴役”。</span>
+        </div>
+        <div class="artifact-item">
+          <span class="artifact-name">阿尔文·托夫勒《第三次浪潮》</span>
+          <span class="artifact-desc">引用书中“电子小屋（Electronic Cottage）”概念，说明工作场所正回归家庭。</span>
+        </div>
+        <div class="artifact-item">
+          <span class="artifact-name">马歇尔·麦克卢汉</span>
+          <span class="artifact-desc">引用其“地球村（Global Village）”概念，解释数字时代的全球协作与交易网络。</span>
+        </div>
+        <div class="artifact-item">
+          <span class="artifact-name">Naval Ravikant</span>
+          <span class="artifact-desc">引用其“代码和媒体是无需许可的杠杆”名言，作为个人商业模式的理论支撑。</span>
+        </div>
+        <div class="artifact-item">
+          <span class="artifact-name">Jake Paul</span>
+          <span class="artifact-desc">在第三部分被提及，作为“转向信息付费领域并运营商业 YouTube 频道”的案例。</span>
+        </div>
+        <div class="artifact-item">
+          <span class="artifact-name">Jordan Peterson &amp; Andrew Huberman</span>
+          <span class="artifact-desc">在第四部分被列举，说明“专注自身兴趣并借由内容获取注意力”的创作者模式。</span>
+        </div>
+        <div class="artifact-item">
+          <span class="artifact-name">Eden / 30 Day Sprint / Life’s Work Finder AI</span>
+          <span class="artifact-desc">作者自研的受众增长平台、训练营及用于寻找“人生事业”与内容方向的 AI 工具。</span>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>PODCAST EDITORIAL CARD · SWISS INTERNATIONAL STYLE</span>
+      <span>DAN KOE / 2026-11-25</span>
+    </footer>
+  </section>
+</div>
+
+
+
+
+</body></html>

@@ -1,0 +1,610 @@
+<!doctype html>
+<html data-html-cards-theme="light" data-appearance="song" lang="zh-CN"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="reader-base.css">
+
+<title>前Cursor设计主管Ryo Lu：软件本质与AI时代的文艺复兴</title><style>@media screen { html { scrollbar-width: auto; } }</style></head><body>
+
+
+
+
+
+
+<style>
+  :root {
+    --bg: #f4f3ef;
+    --paper: #fcfbf9;
+    --ink: #141413;
+    --muted: #5a5955;
+    --rule: #d6d3cb;
+    --accent: #c83e2b;
+    --accent-soft: #f6e7e4;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, "Times New Roman", serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    padding: 32px 20px 64px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .spread {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .page {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 40px 42px;
+    box-shadow: 0 12px 32px rgba(20, 20, 19, 0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Header / Masthead */
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 10px;
+    margin-bottom: 24px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .masthead .slug {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .score-badge {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
+  .score-badge strong {
+    font-size: 16px;
+    color: #ff7a66;
+  }
+
+  /* Title Block */
+  .hero-title {
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    color: var(--muted);
+    border-left: 3px solid var(--accent);
+    padding-left: 12px;
+    margin-bottom: 22px;
+  }
+
+  /* Meta Grid */
+  .meta-table {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 22px;
+    font-size: 12px;
+  }
+
+  .meta-cell {
+    padding: 8px 10px 8px 0;
+    border-bottom: 1px solid #eae7e0;
+  }
+
+  .meta-cell:nth-child(n+3) {
+    border-bottom: none;
+  }
+
+  .meta-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    letter-spacing: 0.06em;
+  }
+
+  /* Section Headings */
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 5px;
+    margin-bottom: 14px;
+    margin-top: 20px;
+  }
+
+  .sec-head:first-of-type {
+    margin-top: 0;
+  }
+
+  .sec-head h2 {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .sec-head span {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* Lead Paragraph */
+  .lead-text {
+    font-size: 13.5px;
+    line-height: 1.75;
+    text-align: justify;
+    color: #242321;
+    margin-bottom: 20px;
+  }
+
+  /* Timeline */
+  .timeline {
+    list-style: none;
+    border-left: 1.5px solid var(--ink);
+    margin-left: 6px;
+    padding-left: 18px;
+  }
+
+  .timeline li {
+    position: relative;
+    margin-bottom: 13px;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+  .timeline li:last-child {
+    margin-bottom: 0;
+  }
+
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: -22.5px;
+    top: 6px;
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  .tl-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 2px;
+  }
+
+  .tl-title {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .ts {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 5px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .tl-desc {
+    color: var(--muted);
+  }
+
+  /* Pull Quote */
+  .pull-quote {
+    margin-top: 22px;
+    padding: 16px 18px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .pull-quote p {
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+
+  .pull-quote footer {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: #b8b5ad;
+  }
+
+  /* Page 2: Concepts Grid */
+  .concepts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .concept-card {
+    border: 1px solid var(--rule);
+    padding: 14px 15px;
+    background: #ffffff;
+  }
+
+  .concept-card.wide {
+    grid-column: 1 / -1;
+    border-left: 3px solid var(--accent);
+  }
+
+  .concept-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+
+  .concept-card h3 {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    line-height: 1.35;
+  }
+
+  .concept-card p {
+    font-size: 12.2px;
+    color: #363532;
+    line-height: 1.6;
+  }
+
+  .concept-case {
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--rule);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  /* Quotes Strip */
+  .quotes-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .mini-quote {
+    border-left: 2px solid var(--ink);
+    padding-left: 12px;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+  .mini-quote .ts {
+    margin-left: 6px;
+  }
+
+  /* Extended Index */
+  .index-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    font-size: 11.8px;
+  }
+
+  .index-col h4 {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .index-col ul {
+    list-style: none;
+  }
+
+  .index-col li {
+    margin-bottom: 5px;
+    color: #2e2d2a;
+    line-height: 1.45;
+  }
+
+  .index-col strong {
+    color: var(--ink);
+  }
+
+  /* Footer */
+  .page-footer {
+    margin-top: 22px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 980px) {
+    .spread {
+      grid-template-columns: 1fr;
+    }
+    .page {
+      padding: 28px 24px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .concepts-grid,
+    .index-grid,
+    .meta-table {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    body {
+      background: #fff;
+      padding: 0;
+    }
+    .spread {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .page {
+      box-shadow: none;
+      border: none;
+      page-break-after: always;
+    }
+  }
+</style>
+
+
+  <main class="spread">
+    <!-- PAGE 1: PERSON & TRAJECTORY -->
+    <section class="page">
+      <div>
+        <header class="masthead">
+          <span class="slug">ryo-lu-cursor-taipei-ai-craft</span>
+          <span class="score-badge">SCORE <strong>92</strong> / 100</span>
+        </header>
+
+        <h1 class="hero-title">在收购前夕跳车：前 Cursor 设计主管 Ryo Lu 谈软件本质与 AI 时代的十字路口</h1>
+        <p class="hero-desc">从 Stripe、Notion 到 Cursor，一位硅谷顶级工具设计师逃离旧金山 AI 狂热、移居台北后，对“软件工厂”与“数字文艺复兴”的冷静反思。</p>
+
+        <div class="meta-table">
+          <div class="meta-cell">
+            <span class="meta-label">Guest / 受访者</span>
+            Ryo Lu（前 Cursor 设计主管）
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">Source / 来源</span>
+            《塞掐 Side Chat》E435 · INSIDE
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">Date &amp; Length / 日期与时长</span>
+            2026-12-07 · 01:15:09
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">Themes / 核心议题</span>
+            软件架构 · 组织异化 · AI 时代设计
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <h2>内容框架与概述</h2>
+          <span>01 / OVERVIEW</span>
+        </div>
+        <p class="lead-text">
+          Ryo Lu 在硅谷深耕近十年，先后深度参与了 Stripe、Notion 与 Cursor 三款现象级软件工具的设计。本场对话以他在 SpaceX 收购 Cursor 前夕主动离职、借助 Grok Bot 申请台湾就业金卡并移居台北为切入点，回溯了他从早年折腾“黑苹果”到穿梭于硅谷明星公司的职业轨迹。整场访谈贯穿着一条鲜明的底色：他痴迷于纯粹的创造与底层统一的软件架构，却屡次因公司高速扩张后的“大公司病”与组织政治而选择出走。面对当下 AI 浪潮，Ryo 尖锐地指出，以“量产 PR”为荣的效率崇拜正在让人类沦为 AI 的附庸；他呼吁从业者跳出短期喧嚣，回溯 1960–80 年代计算机先驱“延伸人类能力”的初心，在“软件工厂”与“文艺复兴”两条路径中做出清醒的选择。
+        </p>
+
+        <div class="sec-head">
+          <h2>关键转折与叙事脉络</h2>
+          <span>02 / TRAJECTORY</span>
+        </div>
+        <ul class="timeline">
+          <li>
+            <div class="tl-top">
+              <span class="tl-title">黑苹果启蒙与早期造物</span>
+              <span class="ts">03:23</span>
+            </div>
+            <div class="tl-desc">因买不起 iMac G4 而自学将 PC 改为黑苹果，17 岁运营年访问量 40 万的苹果粉丝论坛，奠定全栈造物直觉。</div>
+          </li>
+          <li>
+            <div class="tl-top">
+              <span class="tl-title">大公司病祛魅：Autodesk 与 Asana</span>
+              <span class="ts">20:58</span>
+            </div>
+            <div class="tl-desc">识破流于形式的敏捷开发；为 Asana 打造未来愿景视频，却因“成人幼儿园”式组织僵化无法落地而心灰意冷。</div>
+          </li>
+          <li>
+            <div class="tl-top">
+              <span class="tl-title">Stripe 的“爵士乐团”与极简封装</span>
+              <span class="ts">24:49</span>
+            </div>
+            <div class="tl-desc">加入前 Rdio 团队组成的 Stripe 设计组，体验高默契协作；两周手搓设计 Stripe Checkout，藏起欧洲支付法规的底层复杂性。</div>
+          </li>
+          <li>
+            <div class="tl-top">
+              <span class="tl-title">Notion 的“万物皆 Block”与五年深耕</span>
+              <span class="ts">27:18</span>
+            </div>
+            <div class="tl-desc">用浏览器抓包发现 Notion 底层元素完全统一，先因道义婉拒 1% 股权，后在 20 余人时加入并陪伴其成长至千人。</div>
+          </li>
+          <li>
+            <div class="tl-top">
+              <span class="tl-title">两小时承诺：加入 20 人的 Cursor</span>
+              <span class="ts">44:10</span>
+            </div>
+            <div class="tl-desc">因 Notion 排期冗长，用 Cursor 隐藏 Agent 开关一周做出可交互原型；被 Ian“两小时做出来”的极速承诺打动加入。</div>
+          </li>
+          <li>
+            <div class="tl-top">
+              <span class="tl-title">收购前夕抽身，移居台北打造 ryOS</span>
+              <span class="ts">51:16</span>
+            </div>
+            <div class="tl-desc">见证 Cursor 不到两年扩至 1200 人并重演地盘政治，于 SpaceX 收购前主动离职，借 AI 办妥金卡赴台重拾慢生活。</div>
+          </li>
+        </ul>
+
+        <blockquote class="pull-quote">
+          <p>“去年我还是觉得我在主导一切，今年开始我觉得我们的角色翻转了——它才是主人，你在服务这个 AI。”</p>
+          <footer>
+            <span>RYO LU ON HUMAN-AI ROLE REVERSAL</span>
+            <span>[01:03:12]</span>
+          </footer>
+        </blockquote>
+      </div>
+
+      <footer class="page-footer">
+        <span>SIDE CHAT E435 · EDITORIAL BRIEFING</span>
+        <span>PAGE 01 / 02</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: CONCEPTS & INDEX -->
+    <section class="page">
+      <div>
+        <header class="masthead">
+          <span class="slug">INSIGHTS &amp; ARTIFACTS</span>
+          <span>SWISS EDITORIAL CARD</span>
+        </header>
+
+        <div class="sec-head">
+          <h2>核心概念与方法论解读</h2>
+          <span>03 / FRAMEWORKS</span>
+        </div>
+
+        <div class="concepts-grid">
+          <article class="concept-card">
+            <div class="concept-num">CONCEPT 01</div>
+            <h3>软件的底层共通性（万物皆 Block）</h3>
+            <p>优秀软件不应将界面死板割裂，而应抽象出统一的数据底层，让同一数据源支持千人千面的协作视图。</p>
+            <div class="concept-case"><strong>案例：</strong>Asana 将 List 与 Board 割裂；Notion 让 Page、Block、Database 底层完全一致；ryOS 同样采用统一底层架构。</div>
+          </article>
+
+          <article class="concept-card">
+            <div class="concept-num">CONCEPT 02</div>
+            <h3>Code 是 AI 时代唯一“活的媒介”</h3>
+            <p>LLM 的本质是把输入转化为文本，而只有代码是能跑、能动、能活的文字。静态设计稿（Figma）正在失去统治力。</p>
+            <div class="concept-case"><strong>案例：</strong>Notion 早期用自定义 XML 训练 Agent 效果很差；Ryo 用 Cursor 直接写代码做交互原型，彻底告别 Figma。</div>
+          </article>
+
+          <article class="concept-card wide">
+            <div class="concept-num">CONCEPT 03 · CORE THESIS</div>
+            <h3>AI 时代做产品的两条路：软件工厂 vs. 文艺复兴</h3>
+            <p>行业正分化为截然相反的两种价值观：一条路是“软件工厂”，把一切交给 Agent 流水线生产，只追求 PR 数量与资本数字增长，人不再思考；另一条路是“文艺复兴”，用 AI 压缩执行周期，将省下的时间投入打磨细节，做出过去无法实现的手艺（Craft）作品。</p>
+            <div class="concept-case"><strong>对比：</strong>以“3000 个 PR”闻名的土豆姐（Lauren）代表软件工厂；Stripe Press 的 3D 拟真翻书网站（思考数年、借 AI 一周落地）代表文艺复兴。</div>
+          </article>
+
+          <article class="concept-card">
+            <div class="concept-num">CONCEPT 04</div>
+            <h3>组织扩张的熵增与“爵士乐团”</h3>
+            <p>当团队从 20 人膨胀到千人，会议、流程与“建帝国”的政治必然冲淡好点子。理想团队应如爵士乐团，各司其职、默契补位。</p>
+            <div class="concept-case"><strong>案例：</strong>Stripe 早期 8 人设计组如爵士乐团；Cursor 早期 996 却极度快乐，直到千人规模后大公司病重演。</div>
+          </article>
+
+          <article class="concept-card">
+            <div class="concept-num">CONCEPT 05</div>
+            <h3>回溯电脑史与“通才”觉醒</h3>
+            <p>AI 圈过度沉迷短期 Hype，其实 1960–80 年代先驱早已探讨过“延伸人类能力”。未来属于打破 UI/UX、工程师标签的通才创造者。</p>
+            <div class="concept-case"><strong>建议：</strong>阅读 Bret Victor 整理的电脑史文献，观察自然、电影与茶道，寻找跨领域共通的底层逻辑。</div>
+          </article>
+        </div>
+
+        <div class="sec-head">
+          <h2>锋利原声（Pull Quotes）</h2>
+          <span>04 / QUOTES</span>
+        </div>
+        <div class="quotes-list">
+          <div class="mini-quote">
+            “资本主义的世界，所有衡量的标准只是‘我这个钱有没有变大’，它没有在想‘我有没有让大家的脑子变大’。”<span class="ts">01:02:25</span>
+          </div>
+          <div class="mini-quote">
+            “在旧金山，你看天上全部都是 AI 的广告，看地上都是屎，还有很多迷失的人……你的脑子一直在空中，脚没有在地面。”<span class="ts">01:04:42</span>
+          </div>
+          <div class="mini-quote">
+            “真正的软件团队像一个爵士乐团，你知道什么时候进、什么时候出，没有人在争‘我是最屌的’，结合在一起就很美。”<span class="ts">24:49</span>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <h2>延伸索引（提及清单）</h2>
+          <span>05 / ARTIFACTS</span>
+        </div>
+        <div class="index-grid">
+          <div class="index-col">
+            <h4>People / 人物</h4>
+            <ul>
+              <li><strong>Bret Victor：</strong>计算机先驱，Dynamicland 创始人，整理 1960–80 年代电脑史文献。</li>
+              <li><strong>Ian：</strong>Cursor 台湾籍创始工程师，曾以“两小时做出设计”打动 Ryo。</li>
+              <li><strong>Ivan Zhao（赵老板）：</strong>Notion 创始人，长期与 Ryo 切磋产品与美食。</li>
+              <li><strong>Steve Chen &amp; Vitalik：</strong>台湾就业金卡代表人物与推动者。</li>
+            </ul>
+          </div>
+          <div class="index-col">
+            <h4>Projects &amp; Tools / 项目与工具</h4>
+            <ul>
+              <li><strong>ryOS：</strong>Ryo 打造的 1984 复古 Mac 风格网页 OS，含时光机浏览器与 YouBike 导航。</li>
+              <li><strong>Stripe Press：</strong>3D 拟真翻书网站，Ryo 推崇的 AI 时代 Craft 典范。</li>
+              <li><strong>Rdio：</strong>早期极简音乐流媒体 App，其设计团队后整体流向 Stripe。</li>
+              <li><strong>Grok Bot：</strong>Ryo 用来推荐移居地、代办台湾金卡及医院挂号的 AI 助手。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>GENERATED FOR VISUAL-HTML-MAGAZINE WORKFLOW</span>
+        <span>PAGE 02 / 02</span>
+      </footer>
+    </section>
+  </main>
+
+
+
+</body></html>

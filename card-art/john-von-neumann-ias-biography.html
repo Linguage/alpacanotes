@@ -1,0 +1,666 @@
+<!doctype html>
+<html data-html-cards-theme="light" data-appearance="song" lang="zh-CN"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="reader-base.css">
+
+<title>约翰·冯·诺依曼生平与学术遗产：普林斯顿IAS官方传记</title><style>@media screen { html { scrollbar-width: auto; } }</style></head><body>
+
+
+
+
+
+
+<style>
+  :root {
+    --paper: #fcfbf9;
+    --bg: #f4f3ef;
+    --ink: #141413;
+    --muted: #5a5955;
+    --accent: #c83e2b;
+    --rule: #dcdad3;
+    --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px;
+  }
+
+  .spread {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .page {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 32px 34px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(20, 20, 19, 0.04);
+  }
+
+  /* Masthead */
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 20px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .slug {
+    color: var(--muted);
+    text-transform: uppercase;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .masthead-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .video-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .video-btn svg {
+    width: 10px;
+    height: 10px;
+    fill: currentColor;
+  }
+
+  .video-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+  }
+
+  .score-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 700;
+    font-size: 11px;
+  }
+
+  .score-badge span {
+    color: #b5b3ac;
+    font-weight: 400;
+    margin-right: 4px;
+  }
+
+  /* Title Block */
+  .title-block {
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* Metadata 2x2 Grid */
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 20px;
+  }
+
+  .meta-cell {
+    padding: 9px 10px 9px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .meta-cell:nth-child(odd) {
+    padding-right: 14px;
+    border-right: 1px solid var(--rule);
+  }
+
+  .meta-cell:nth-child(even) {
+    padding-left: 14px;
+  }
+
+  .meta-cell:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+
+  .meta-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  .meta-val {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Section Headings */
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 11px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+
+  .sec-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .section {
+    margin-bottom: 20px;
+  }
+
+  /* Overview */
+  .overview-text {
+    font-size: 13.2px;
+    line-height: 1.68;
+    color: var(--ink);
+    text-align: justify;
+  }
+
+  /* Timeline */
+  .timeline {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .timeline li {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 10px;
+    align-items: baseline;
+    font-size: 12.8px;
+    line-height: 1.55;
+  }
+
+  .ts {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    padding: 1px 5px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .tl-topic {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* Feature Dark Quote (Page 1 Bottom) */
+  .dark-quote {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 18px 20px;
+    margin-top: 8px;
+  }
+
+  .dark-quote-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .dark-quote blockquote {
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 1.55;
+    font-style: normal;
+    margin-bottom: 8px;
+  }
+
+  .dark-quote-src {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: #b5b3ac;
+  }
+
+  /* Page 2: Arguments Grid */
+  .args-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .arg-card {
+    border: 1px solid var(--rule);
+    padding: 12px 14px;
+    background: var(--paper);
+  }
+
+  .arg-card.full {
+    grid-column: 1 / -1;
+    border-top: 2px solid var(--accent);
+  }
+
+  .arg-title {
+    font-family: var(--serif);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+
+  .arg-body {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .arg-evidence {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+    padding-top: 6px;
+    border-top: 1px dashed var(--rule);
+  }
+
+  .arg-evidence strong {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Page 2: Quotes */
+  .quotes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .quote-item {
+    border-left: 2px solid var(--accent);
+    padding: 4px 0 4px 12px;
+  }
+
+  .quote-item p {
+    font-family: var(--serif);
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  .quote-meta {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+
+  /* Page 2: Artifacts */
+  .artifacts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 18px;
+  }
+
+  .artifact-item {
+    font-size: 12px;
+    line-height: 1.5;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .artifact-name {
+    font-weight: 700;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 1px;
+  }
+
+  .artifact-ctx {
+    color: var(--muted);
+  }
+
+  /* Footer */
+  .page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    margin-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    body {
+      padding: 14px 10px;
+    }
+    .spread {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .page {
+      padding: 22px 20px;
+    }
+    .args-grid,
+    .artifacts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Print */
+  @media print {
+    body {
+      background: #fff;
+      padding: 0;
+    }
+    .spread {
+      display: block;
+      max-width: 100%;
+    }
+    .page {
+      border: none;
+      box-shadow: none;
+      padding: 14mm 12mm;
+      page-break-after: always;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+    .video-btn {
+      display: none !important;
+    }
+  }
+
+  @media screen and (max-width: 440px) {
+    .spread { grid-template-columns: minmax(0, 1fr); }
+    .page { min-width: 0; padding-inline: 16px; overflow-wrap: anywhere; }
+    .masthead { flex-wrap: wrap; gap: 8px 12px; }
+    .masthead .slug { white-space: normal; }
+    .masthead-right { flex-wrap: wrap; }
+  }
+</style>
+
+
+
+<div class="spread">
+
+  <!-- PAGE 1 -->
+  <article class="page">
+    <div>
+      <header class="masthead">
+        <div class="slug">john-von-neumann-ias-biography</div>
+        <div class="masthead-right">
+          <a class="video-btn" rel="noopener noreferrer">
+            <svg viewBox="0 0 10 10" aria-hidden="true"><polygon points="2,1 9,5 2,9"></polygon></svg>
+            SOURCE
+          </a>
+          <div class="score-badge"><span>SCORE</span>84</div>
+        </div>
+      </header>
+
+      <section class="title-block">
+        <h1>约翰·冯·诺依曼：生平、学术工作与历史遗产</h1>
+        <p class="desc">普林斯顿高等研究院官方传记，概述冯·诺依曼的早年教育、普林斯顿教职、战时贡献与跨学科遗产。</p>
+      </section>
+
+      <section class="meta-grid">
+        <div class="meta-cell">
+          <div class="meta-label">传主 / Subject</div>
+          <div class="meta-val">约翰·冯·诺依曼（1903–1957）</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-label">来源 / Source</div>
+          <div class="meta-val">普林斯顿高等研究院（IAS）</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-label">类型 / Format</div>
+          <div class="meta-val">机构人物传记（无时间戳）</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-label">核心议题 / Tags</div>
+          <div class="meta-val">纯数学 · 博弈论 · 电子计算机 · 曼哈顿计划</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sec-head">
+          <span class="sec-num">01</span>
+          <span class="sec-title">OVERVIEW / 内容概述</span>
+        </div>
+        <p class="overview-text">
+          本文为普林斯顿高等研究院（IAS）发布的约翰·冯·诺依曼生平传记，系统回顾了他从布达佩斯神童到 20 世纪跨学科科学家的学术轨迹。文章涵盖其早年在柏林、苏黎世与布达佩斯同步攻读化学工程与数学博士的求学经历，以及 1928 年发表博弈论奠基论文的早期成就；重点记述了他 1930 年赴美并成为 IAS 数学学院最年轻教授的普林斯顿时期，以及二战期间在流体力学、弹道学、曼哈顿计划与电子计算机项目中的工作。此外，文章通过同代学者回忆与媒体报道呈现了他的性格特征、学术影响力，以及晚年关于计算机与人脑类比、技术中立性与人类应对未来挑战的思考。
+        </p>
+      </section>
+
+      <section class="section">
+        <div class="sec-head">
+          <span class="sec-num">02</span>
+          <span class="sec-title">TIMELINE / 事实节点与脉络</span>
+        </div>
+        <ul class="timeline">
+          <li>
+            <span class="ts">1903–1926</span>
+            <div><span class="tl-topic">早年与跨学科教育：</span>生于布达佩斯，1921 年入布达佩斯大学攻读数学，同期在柏林大学旁听爱因斯坦统计力学课程；1925 年获苏黎世联邦理工学院化学工程学位，1926 年以集合论论文获布达佩斯大学数学博士。</div>
+          </li>
+          <li>
+            <span class="ts">1928</span>
+            <div><span class="tl-topic">博弈论奠基：</span>在哥廷根大学随希尔伯特完成博士后研究并任教于柏林与汉堡后，发表《客厅游戏理论》，给出极小极大定理（Minimax Theorem）证明，奠定二人零和博弈基础。</div>
+          </li>
+          <li>
+            <span class="ts">1930–1933</span>
+            <div><span class="tl-topic">赴美与任职 IAS：</span>应奥斯瓦尔德·维布伦邀请赴普林斯顿大学讲授量子理论，1930 年抵美；30 岁时成为普林斯顿高等研究院数学学院最年轻教授，讲授希尔伯特空间、测度论与算子环（冯·诺依曼代数）。</div>
+          </li>
+          <li>
+            <span class="ts">1940s–1956</span>
+            <div><span class="tl-topic">战时科研与计算机项目：</span>参与曼哈顿计划及多项政府委员会咨询，在 IAS 发起电子计算机项目；1947 年获总统功绩奖章，1956 年获总统自由勋章、爱因斯坦纪念奖与恩里科·费米奖。</div>
+          </li>
+          <li>
+            <span class="ts">1954–1957</span>
+            <div><span class="tl-topic">晚年公职与遗作：</span>1954 年出任美国原子能委员会五名委员之一；1955 年确诊癌症并因病推迟耶鲁大学西利曼讲座；1957 年 2 月 8 日逝世（53 岁），讲稿于 1958 年以《计算机与人脑》出版。</div>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div>
+      <section class="dark-quote">
+        <div class="dark-quote-label">KEY QUOTE / 核心摘录</div>
+        <blockquote>“人类未来的问题无法靠单一处方解决，而只能依靠日复一日的权宜应对措施，并依赖所需的人类品质：耐心、灵活性与智慧。”</blockquote>
+        <div class="dark-quote-src">— 约翰·冯·诺依曼，《财富》杂志《我们能从技术中幸存吗？》（1955）</div>
+      </section>
+      <footer class="page-footer">
+        <span>IAS BIOGRAPHY CARD</span>
+        <span>PAGE 01 / 02</span>
+      </footer>
+    </div>
+  </article>
+
+  <!-- PAGE 2 -->
+  <article class="page">
+    <div>
+      <header class="masthead">
+        <div class="slug">john-von-neumann-ias-biography</div>
+        <div class="masthead-right">
+          <div class="score-badge"><span>PAGE</span>02</div>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="sec-head">
+          <span class="sec-num">03</span>
+          <span class="sec-title">ARGUMENTS / 核心观点与评价</span>
+        </div>
+        <div class="args-grid">
+          <div class="arg-card full">
+            <div class="arg-title">形式数学与现实学科的双向贯通</div>
+            <div class="arg-body">西尔维娅·纳萨尔指出，冯·诺依曼不仅向物理学家、经济学家和电气工程师证明形式数学能在其领域带来突破，也让将数学应用于现实学科这件事在最纯粹的年轻数学家眼中具有吸引力。</div>
+            <div class="arg-evidence"><strong>支撑案例：</strong>二战期间将数学严谨性引入流体力学、弹道学、气象学、博弈论与统计学，并推动计算机超越单纯高速计算工具的应用构想。</div>
+          </div>
+
+          <div class="arg-card">
+            <div class="arg-title">冷战格局的零和博弈视角</div>
+            <div class="arg-body">文章指出，二战结束后，冯·诺依曼将美国与苏联在冷战时期的互动视为二人零和博弈（一方所得即另一方所失）中的两个参与者。</div>
+            <div class="arg-evidence"><strong>理论来源：</strong>延续其 1928 年《客厅游戏理论》中关于二人零和博弈与极小极大定理的分析框架。</div>
+          </div>
+
+          <div class="arg-card">
+            <div class="arg-title">技术中立性与渐进应对</div>
+            <div class="arg-body">文章分析认为，冯·诺依曼在 1955 年《财富》杂志文章中将科学与技术视为中性工具，既可用于善也可用于恶，因此反对寻找一劳永逸的单一方案。</div>
+            <div class="arg-evidence"><strong>原文主张：</strong>强调依靠日常权宜之策与耐心、灵活性、智慧三项人类品质应对技术带来的未来挑战。</div>
+          </div>
+
+          <div class="arg-card full">
+            <div class="arg-title">公共知名度与科学界评价的反差</div>
+            <div class="arg-body">《生活》杂志作者克莱·布莱尔在 1957 年悼文中认为，冯·诺依曼的逝世与其毕生工作一样几乎未引起公众注意，但科学界普遍视之为重大损失。</div>
+            <div class="arg-evidence"><strong>支撑细节：</strong>布莱尔指出他长期为他人与公共项目工作直至力竭，导致自己视为代表作的“人脑运作专著”未能完成。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sec-head">
+          <span class="sec-num">04</span>
+          <span class="sec-title">QUOTES / 原话与同代评价摘录</span>
+        </div>
+        <div class="quotes-list">
+          <div class="quote-item">
+            <p>“大多数数学家证明他们能证明的东西，冯·诺依曼证明他想证明的东西。”</p>
+            <div class="quote-meta">— 当代数学界流传评价（文中引述）</div>
+          </div>
+          <div class="quote-item">
+            <p>“在这群星璀璨之中，冯·诺依曼散发着热忱。他在每天的下午茶时间参与讨论，总是带着明显的愉悦当场解释、澄清并分析问题，向每一个人提供帮助。”</p>
+            <div class="quote-meta">— 以色列·哈尔佩林（多伦多大学数学荣誉教授），回忆 1933–1936 年普林斯顿氛围</div>
+          </div>
+          <div class="quote-item">
+            <p>“我正沿着路往前开，右边的树正以每小时 60 英里的速度整齐地从我身边经过。突然，其中一棵树跨到了我的路线上。砰！”</p>
+            <div class="quote-meta">— 约翰·冯·诺依曼（轶事传闻，撞车后的幽默解释）</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-bottom: 0;">
+        <div class="sec-head">
+          <span class="sec-num">05</span>
+          <span class="sec-title">ARTIFACTS / 延伸索引与提及清单</span>
+        </div>
+        <div class="artifacts-grid">
+          <div class="artifact-item">
+            <span class="artifact-name">《客厅游戏理论》（1928）</span>
+            <span class="artifact-ctx">冯·诺依曼博弈论奠基论文，包含二人零和博弈与极小极大定理证明。</span>
+          </div>
+          <div class="artifact-item">
+            <span class="artifact-name">《计算机与人脑》（1958）</span>
+            <span class="artifact-ctx">基于未及发表的耶鲁西利曼讲座讲稿，探讨计算机器与人脑的类比，由耶鲁大学出版社出版。</span>
+          </div>
+          <div class="artifact-item">
+            <span class="artifact-name">《自复制自动机理论》（1966）</span>
+            <span class="artifact-ctx">由电子计算机项目同事亚瑟·伯克斯根据其手稿与笔记整理出版。</span>
+          </div>
+          <div class="artifact-item">
+            <span class="artifact-name">《我们能从技术中幸存吗？》（1955）</span>
+            <span class="artifact-ctx">发表于《财富》杂志的文章，阐述其技术中立观与人类应对策略。</span>
+          </div>
+          <div class="artifact-item">
+            <span class="artifact-name">IAS 电子计算机项目</span>
+            <span class="artifact-ctx">冯·诺依曼在普林斯顿高等研究院发起的项目，拓展计算机超越高速计算的应用。</span>
+          </div>
+          <div class="artifact-item">
+            <span class="artifact-name">关键同行与引述者</span>
+            <span class="artifact-ctx">奥斯瓦尔德·维布伦（邀其赴美）、希尔伯特（博士后导师）、爱因斯坦、哥德尔、乌拉姆、西尔维娅·纳萨尔。</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="page-footer">
+      <span>SOURCE: IAS.EDU/VON-NEUMANN</span>
+      <span>PAGE 02 / 02</span>
+    </footer>
+  </article>
+
+</div>
+
+
+
+
+</body></html>

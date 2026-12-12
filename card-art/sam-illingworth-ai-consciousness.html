@@ -1,0 +1,625 @@
+<!doctype html>
+<html data-html-cards-theme="light" data-appearance="song" lang="zh-CN"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="reader-base.css">
+
+<title>拆解AI意识叙事：Anthropic论文术语与商业激励批判</title><style>@media screen { html { scrollbar-width: auto; } }</style></head><body>
+
+
+
+
+
+
+  <style>
+    :root {
+      --paper: #fcfbf9;
+      --bg: #f4f3ef;
+      --ink: #141413;
+      --muted: #5a5955;
+      --accent: #c83e2b;
+      --rule: #d9d6ce;
+      --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Noto Sans SC", Arial, sans-serif;
+      --mono: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      padding: 28px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .spread {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .page {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 36px 40px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 860px;
+    }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 22px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .slug {
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .masthead-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .video-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .video-btn svg {
+      width: 10px;
+      height: 10px;
+      fill: currentColor;
+      display: block;
+    }
+
+    .video-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    /* Header Block */
+    .title {
+      font-family: var(--serif);
+      font-size: 25px;
+      line-height: 1.32;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+
+    .description {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* 2x2 Meta Grid */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 22px;
+    }
+
+    .meta-cell {
+      padding: 9px 10px 9px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .meta-cell:nth-child(odd) {
+      padding-right: 16px;
+      border-right: 1px solid var(--rule);
+    }
+
+    .meta-cell:nth-child(even) {
+      padding-left: 16px;
+    }
+
+    .meta-cell:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+
+    .meta-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    .meta-value {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Section Headings */
+    .sec-head {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    .section {
+      margin-bottom: 22px;
+    }
+
+    .overview-text {
+      font-size: 13px;
+      color: var(--ink);
+      text-align: justify;
+    }
+
+    /* Timeline */
+    .timeline {
+      list-style: none;
+      border-left: 1px solid var(--ink);
+      margin-left: 5px;
+      padding-left: 16px;
+    }
+
+    .timeline li {
+      position: relative;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+
+    .timeline li:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: 6px;
+      width: 7px;
+      height: 7px;
+      background: var(--paper);
+      border: 1.5px solid var(--accent);
+    }
+
+    .tl-title {
+      font-weight: 700;
+      color: var(--ink);
+      margin-right: 6px;
+    }
+
+    .ts {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 1px 5px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+
+    /* Featured Dark Quote */
+    .hero-quote {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 18px 22px;
+      margin-top: auto;
+    }
+
+    .hero-quote blockquote {
+      font-family: var(--serif);
+      font-size: 15px;
+      line-height: 1.55;
+      margin-bottom: 8px;
+    }
+
+    .hero-quote .q-meta {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: #b5b3ac;
+      letter-spacing: 0.05em;
+    }
+
+    /* Page 2: Arguments Grid */
+    .arg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .arg-card {
+      border-top: 2px solid var(--ink);
+      padding-top: 10px;
+    }
+
+    .arg-card.full {
+      grid-column: 1 / -1;
+      border-top-color: var(--accent);
+    }
+
+    .arg-title {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .arg-body {
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .arg-case {
+      font-size: 12px;
+      color: var(--muted);
+      padding-left: 10px;
+      border-left: 2px solid var(--rule);
+    }
+
+    /* Quotes List */
+    .quote-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quote-item {
+      padding-left: 14px;
+      border-left: 2px solid var(--accent);
+    }
+
+    .quote-item p {
+      font-family: var(--serif);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .quote-item span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Artifacts 2-Col */
+    .artifact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 18px;
+      list-style: none;
+    }
+
+    .artifact-grid li {
+      font-size: 12px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 8px;
+    }
+
+    .artifact-name {
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .artifact-desc {
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      margin-top: 18px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .spread {
+        grid-template-columns: 1fr;
+      }
+      .page {
+        min-height: auto;
+        padding: 26px 22px 22px;
+      }
+      .arg-grid,
+      .artifact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .spread {
+        display: block;
+        max-width: none;
+      }
+      .page {
+        border: none;
+        min-height: 0;
+        page-break-after: always;
+        break-after: page;
+        padding: 18mm 16mm;
+      }
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .video-btn {
+        display: none;
+      }
+    }
+
+  @media screen and (max-width: 440px) {
+    .spread { grid-template-columns: minmax(0, 1fr); }
+    .page { min-width: 0; padding-inline: 16px; overflow-wrap: anywhere; }
+    .masthead { flex-wrap: wrap; gap: 8px 12px; }
+    .masthead .slug { white-space: normal; }
+    .masthead-right { flex-wrap: wrap; }
+  }
+
+  @media screen and (min-width: 961px) and (max-width: 1120px) {
+    .spread { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .page { min-width: 0; overflow-wrap: anywhere; }
+  }
+
+</style>
+
+
+  <main class="spread">
+    <!-- PAGE 1 -->
+    <section class="page">
+      <div>
+        <header class="masthead">
+          <span class="slug">sam-illingworth-ai-consciousness-framing</span>
+          <div class="masthead-right">
+            <a class="video-btn" rel="noopener noreferrer">
+              <svg viewBox="0 0 10 10" aria-hidden="true"><polygon points="1,0 10,5 1,10"></polygon></svg>
+              SOURCE
+            </a>
+            <span class="score-badge">SCORE 77</span>
+          </div>
+        </header>
+
+        <h1 class="title">Sam Illingworth 剖析 Anthropic“全局工作空间”论文与人工智能意识叙事的商业激励</h1>
+        <p class="description">拆解 Anthropic 可解释性论文中的术语框架，区分功能性获取与主观体验，并提出五步检验法。</p>
+
+        <div class="meta-grid">
+          <div class="meta-cell">
+            <div class="meta-label">AUTHOR</div>
+            <div class="meta-value">Dr. Sam Illingworth</div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-label">PUBLICATION</div>
+            <div class="meta-value">Slow AI (Substack)</div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-label">DATE</div>
+            <div class="meta-value">2026-07-15（邮件 2026-08-15）</div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-label">TOPICS</div>
+            <div class="meta-value">AI 可解释性 · 意识哲学 · 伦理与劳工</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head">01 / OVERVIEW</div>
+          <p class="overview-text">
+            本文针对 Anthropic 于 2026 年 7 月 6 日发布的《语言模型中的全局工作空间》研究论文展开分析。作者指出，该论文在技术上展示了 Claude 模型内部存在名为“J空间”的信息路由机制，但并未提供模型具备主观感受的证据。文章借用哲学界对“可获取意识”与“现象意识”的区分，说明“意识访问”“助手视角”等神经科学术语在公共传播中容易引发公众对机器拥有意识的联想。作者进一步探讨了这种模糊叙事为科技公司带来的商业估值、监管话语权以及转移伦理焦点的实际利益，并将讨论引向数据标注员、被替代劳动者及数据中心周边社区所承受的现实代价。文末，作者提出了一套包含五个步骤的“意识主张领域指南”，并以 Anthropic 论文和 2022 年谷歌 LaMDA 事件为例演示了具体拆解方法。
+          </p>
+        </div>
+
+        <div class="section">
+          <div class="sec-head">02 / TIMELINE</div>
+          <ul class="timeline">
+            <li>
+              <span class="ts">2022</span>
+              <span class="tl-title">谷歌 LaMDA 感知争议事件</span>
+              一名谷歌工程师公开宣称聊天机器人 LaMDA 具有感知能力，理由是该模型在对话中表达了对被关闭的恐惧，引发持续数周的媒体报道。
+            </li>
+            <li>
+              <span class="ts">2026-07-06</span>
+              <span class="tl-title">Anthropic 发布“全局工作空间”论文</span>
+              报告指出 Claude 内部存在名为“J空间”的模式，一次可容纳几十个概念，占模型神经活动总量的不到 10%，且多数常规任务不依赖该空间。
+            </li>
+            <li>
+              <span class="ts">TECH</span>
+              <span class="tl-title">“雅可比透镜”概念替换实验</span>
+              研究人员读取并替换“J空间”中的活跃概念（如将“足球”换为“橄榄球”，或将“蜘蛛”换为“蚂蚁”），模型随后的报告与推理输出发生对应变化。
+            </li>
+            <li>
+              <span class="ts">ETHICS</span>
+              <span class="tl-title">免责声明与“模型福利”项目</span>
+              论文明确声明实验未表明 Claude 拥有主观体验或感受；同时 Anthropic 已开始资助“模型福利”研究项目。
+            </li>
+            <li>
+              <span class="ts">IMPACT</span>
+              <span class="tl-title">AI 产业链中的现实人类代价</span>
+              肯尼亚内容标注员时薪不足两美元且出现失眠；部分劳动者被自动化系统取代；数据中心周边社区承担水电成本；创作者作品被用于模型训练。
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="hero-quote">
+          <blockquote>“被衡量的事物是功能性的、小的。而这个词本身蕴含着更广阔的意义，两者之间的鸿沟，正是你的想象力发挥作用的地方，弥补了证据的不足。”</blockquote>
+          <div class="q-meta">— SAM ILLINGWORTH · SLOW AI</div>
+        </div>
+        <footer class="page-footer">
+          <span>EDITORIAL CARD · OBJECTIVE DISTILLATION</span>
+          <span>PAGE 01 / 02</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page">
+      <div>
+        <header class="masthead">
+          <span class="slug">sam-illingworth-ai-consciousness-framing</span>
+          <div class="masthead-right">
+            <span class="slug">ARGUMENTS &amp; ARTIFACTS</span>
+          </div>
+        </header>
+
+        <div class="section">
+          <div class="sec-head">03 / ARGUMENTS</div>
+          <div class="arg-grid">
+            <article class="arg-card full">
+              <h2 class="arg-title">术语框架与实测事实的落差</h2>
+              <p class="arg-body">作者认为，Anthropic 论文的实际技术发现是模型内部的功能性信息路由，但使用“全局工作空间”“意识访问”“克劳德的视角”等术语，会在普通读者的认知中制造出模型具备主观意识的暗示。</p>
+              <p class="arg-case">支撑类比：恒温器也能获取、报告温度并采取行动；“J空间”虽更复杂且能向多部分广播信息，本质上仍属于功能性的“可获取意识”，而非主观体验的“现象意识”。</p>
+            </article>
+
+            <article class="arg-card">
+              <h2 class="arg-title">“AI 意识模糊性”的双重商业价值</h2>
+              <p class="arg-body">作者指出，允许公众猜测 AI 可能具备意识对研发公司具有直接利益：既能提升估值、融资能力与监管话语权，又能将伦理讨论引导至企业完全可控的低成本领域。</p>
+              <p class="arg-case">支撑案例：实验室资助“模型福利”研究以极低成本塑造负责任形象，转移外界对数据来源与劳工报酬等高成本现实问题的注意力。</p>
+            </article>
+
+            <article class="arg-card">
+              <h2 class="arg-title">拆解意识主张的五步检验法</h2>
+              <p class="arg-body">作者提出五步工具：分离发现与框架、区分获取与体验、机械词替换测试、追随利益驱动、将焦点转向人类代价，用于检验各类机器“思考或感受”的宣传。</p>
+              <p class="arg-case">支撑案例：将 LaMDA 的“害怕被关闭”替换为“被问及关闭时生成匹配恐惧的文本模式”，原句的拟人化震撼感随即消失。</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head">04 / QUOTES</div>
+          <div class="quote-list">
+            <div class="quote-item">
+              <p>“我们的实验并没有表明克劳德能够像人类一样拥有体验或感受事物——事实上，目前还不清楚是否有任何科学实验能够证明这一点是真是假。”</p>
+              <span>ANTHROPIC 论文原文（文章转引）</span>
+            </div>
+            <div class="quote-item">
+              <p>“用机械描述替换掉那个具有象征意义的词语，然后重新阅读这个论断。如果它仍然让你感到震撼，那么这就是一个真实的发现。如果震撼感消失了，那么震撼感其实一直都存在于那个词语之中。”</p>
+              <span>FIELD GUIDE · STEP 03</span>
+            </div>
+            <div class="quote-item">
+              <p>“关于机器意识的争论之所以轻松，恰恰是因为它们对公司来说没有任何成本。真正代价高昂的，是那些关乎人性的问题。”</p>
+              <span>FIELD GUIDE · STEP 05</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head">05 / ARTIFACTS</div>
+          <ul class="artifact-grid">
+            <li>
+              <span class="artifact-name">《语言模型中的全局工作空间》</span>
+              <span class="artifact-desc">Anthropic 于 2026 年 7 月 6 日发布的可解释性研究论文，本文核心分析对象。</span>
+            </li>
+            <li>
+              <span class="artifact-name">Dr. Ellen Burns（艾伦·伯恩斯博士）</span>
+              <span class="artifact-desc">AI 与意识领域学者，作者推荐其从哲学视角解读 Anthropic 论文的文章。</span>
+            </li>
+            <li>
+              <span class="artifact-name">《慢速人工智能》（Slow AI）</span>
+              <span class="artifact-desc">本文作者所著书籍，系统阐述批判性人工智能素养与使用边界。</span>
+            </li>
+            <li>
+              <span class="artifact-name">2022 年谷歌 LaMDA 事件</span>
+              <span class="artifact-desc">谷歌工程师宣称聊天机器人具感知能力的事件，用作五步检验法的对照案例。</span>
+            </li>
+            <li>
+              <span class="artifact-name">肯尼亚数据标注员报道</span>
+              <span class="artifact-desc">揭示低薪内容审核劳工承受心理创伤的资料，用于对照“模型福利”议题。</span>
+            </li>
+            <li>
+              <span class="artifact-name">Anthropic“模型福利”研究</span>
+              <span class="artifact-desc">Anthropic 资助的伦理研究项目，文中作为企业引导伦理议程的例证。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>SOURCE: SLOW AI NEWSLETTER</span>
+        <span>PAGE 02 / 02</span>
+      </footer>
+    </section>
+  </main>
+
+
+</body></html>
